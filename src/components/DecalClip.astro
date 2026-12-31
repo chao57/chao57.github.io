@@ -19,6 +19,12 @@ const frames = [
     ))}
   </div>
   <p><strong>把落点和图案中心分开。</strong>图案中心决定贴花的位置，实际命中点决定遮挡关系。这样即使图案中心已经越过墙，裁剪时也不会保留错误的一侧。</p>
+  <figure id="decal-anchor-diagram">
+    <a href="/assets/decal-anchor-diagram.png" target="_blank" rel="noopener noreferrer" aria-label="查看命中点与图案中心的裁剪对比大图">
+      <img src="/assets/decal-anchor-diagram.png" width="1208" height="511" loading="lazy" alt="俯视对比：绿色 O 是实际命中点，橙色 C 是拉伸后的图案中心。左图血迹跨墙，右图以 O 判断遮挡，墙后部分被裁掉。" />
+    </a>
+    <figcaption>拉伸改变的是图案中心 C，而不是命中点 O。即使 C 越过实墙，血迹也只保留在 O 所在的一侧。</figcaption>
+  </figure>
   <p><strong>只裁掉墙段挡住的网格。</strong>在落点上方不超过 1 厘米处，用水平面切过近乎竖直的三角面，得到贴近地面的墙段。悬空的门楣不会参与遮挡。</p>
   <p>从命中点向墙段两端各引一条射线，只有两条射线之间、且位于墙后的部分才被遮挡。沿边界切开贴花三角形，再把保留的多边形重新三角化。这样，实墙能挡住血迹，门洞和墙端外的空隙仍允许喷溅延伸。</p>
 </section>
@@ -29,10 +35,10 @@ const frames = [
   strong {font-weight:500;color:var(--accent);margin-right:.6em}
   .frames {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin:24px 0}
   figure {margin:0}
-  figure:last-child {grid-column:1/-1}
+  .frames figure:last-child {grid-column:1/-1}
   a {display:grid;align-items:center;background:#080a08;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in}
-  figure:not(:last-child) a {aspect-ratio:1.37}
+  .frames figure:not(:last-child) a {aspect-ratio:1.37}
   img {display:block;width:100%;height:auto}
   figcaption {font-size:14px;color:#c7ccc3;line-height:1.7;margin-top:8px}
-  @media(max-width:680px){.frames {grid-template-columns:1fr} figure:not(:last-child) a {aspect-ratio:auto}}
+  @media(max-width:680px){.frames {grid-template-columns:1fr} .frames figure:not(:last-child) a {aspect-ratio:auto}}
 </style>
