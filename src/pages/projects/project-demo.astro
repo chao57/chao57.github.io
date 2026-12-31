@@ -14,6 +14,10 @@ const groups = [
   },
   { title: '挂绳物理模拟', sources: ['/videos/fps-demo-20261024-192518.mp4'], image: '/assets/fps-project-diagram.png' },
   { title: '抛物线溅血实现', sources: ['/videos/fps-demo-20260320-102947.mp4'], showDecalClip: true },
+  { title: '血脚印生成与 3P 同步', id: 'blood-footprints', sources: ['/videos/blood-footprints.mp4'], diagrams: [
+    { title: '什么时候留下一步脚印？', text: '左右脚分别采样。取脚踝与前脚掌的中点估算鞋底位置；脚抬起后，只有当鞋底贴近地面、移动明显减慢时，才按鞋尖朝向留下脚印。低抬脚动作也可通过向前摆动识别；急停后继续采样最多 1.5 秒，等收回的脚落稳再补上最后一步。', image: '/assets/blood-footprint-side.gif', caption: '侧视慢放：正常抬脚、低幅前摆和急停收脚。' },
+    { title: '为什么转过身会漏掉脚印？', text: '观察者转开视角后，第三人称（3P）骨骼可能每 8 帧才更新一次，整步动作刚好落在两次采样之间。为保留动画降频优化，角色在第一人称落脚时上报位置、朝向和左右脚，由服务端校验并转发。观察端全频时采样本地脚骨，降频时改用同步落点，切换时同一步只记一次。', image: '/assets/blood-footprint-fov.gif', caption: '俯视示意：蓝色扇形是观察者视野；脚印来源按骨骼实际更新频率切换。' },
+  ], result: '双客户端测试中，观察者背对移动角色、骨骼每 8 帧更新一次时，两端都留下了 6 个脚印，左右脚顺序一致。' },
   { title: '自定义ui实现', sources: ['/videos/fps-custom-ui-20261026-201634.mp4'] },
 ];
 import DecalClip from '../../components/DecalClip.astro';
@@ -35,11 +39,11 @@ const toolVideos = [
     <p class="eyebrow">PROJECT / VIDEO DEMO</p>
     <h1>在研FPS手游<span class="accent">.</span></h1>
     <p class="detail-desc">项目演示 {groups.reduce((count, group) => count + group.sources.length, 0)} 段 · 工具开发 {toolVideos.length} 段</p>
-    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">项目演示</a><a href="#screenshots">挂绳物理模拟</a><a href="#decal-clip">血迹贴花穿墙优化</a><a href="#tool-development">工具开发</a></nav>
+    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">项目演示</a><a href="#screenshots">挂绳物理模拟</a><a href="#decal-clip">血迹贴花穿墙优化</a><a href="#blood-footprints">血脚印生成与 3P 同步</a><a href="#tool-development">工具开发</a></nav>
     <section id="game-demos" class="media-group" aria-labelledby="game-heading">
     <h2 id="game-heading" class="group-heading">项目演示</h2>
     {groups.map(group => (
-      <section id={group.image ? 'screenshots' : undefined} class="video-section" aria-label={group.title}>
+      <section id={group.id ?? (group.image ? 'screenshots' : undefined)} class="video-section" aria-label={group.title}>
         <h3>{group.title}</h3>
         {group.sources.map((src, index) => (
           <video controls playsinline preload="metadata" poster={group.poster} aria-label={'在研FPS手游 · ' + group.title + (group.sources.length > 1 ? ' · 视频 ' + (index + 1) : '')}>
@@ -55,6 +59,13 @@ const toolVideos = [
           <p class="video-note">点击图片查看原图。</p>
         </>}
         {group.showDecalClip && <DecalClip />}
+        {group.diagrams?.map(diagram => <div>
+          <h4>{diagram.title}</h4>
+          <p class="detail-desc">{diagram.text}</p>
+          <a href={diagram.image} aria-label={'查看动图：' + diagram.caption}><img class="project-screenshot" loading="lazy" src={diagram.image} alt={diagram.caption} /></a>
+          <p class="video-note">{diagram.caption}</p>
+        </div>)}
+        {group.result && <p class="detail-desc"><strong>验证结果：</strong>{group.result}</p>}
       </section>
     ))}
     </section>
