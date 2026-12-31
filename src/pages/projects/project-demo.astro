@@ -12,9 +12,9 @@ const groups = [
       '道具触地的那一帧，动画通知触发服务端判定，压碎道具包围盒及底部接触范围内的可破坏物。若通知缺失，服务端会在生成道具前补做一次清理，避免模型穿插。',
     ],
   },
-  { title: '挂绳物理模拟', sources: ['/videos/fps-demo-20261024-192518.mp4'], image: '/assets/fps-project-diagram.png' },
-  { title: '抛物线溅血实现', sources: ['/videos/fps-demo-20260320-102947.mp4'], showDecalClip: true },
-  { title: '血脚印生成与 3P 同步', id: 'blood-footprints', sources: ['/videos/blood-footprints.mp4'], diagrams: [
+  { category: 'effects', title: '挂绳物理模拟', sources: ['/videos/fps-demo-20261024-192518.mp4'], image: '/assets/fps-project-diagram.png' },
+  { category: 'effects', title: '抛物线溅血实现', sources: ['/videos/fps-demo-20260320-102947.mp4'], showDecalClip: true },
+  { category: 'effects', title: '血脚印生成与 3P 同步', id: 'blood-footprints', sources: ['/videos/blood-footprints.mp4'], diagrams: [
     { title: '什么时候留下一步脚印？', text: '左右脚分别采样。取脚踝与前脚掌的中点估算鞋底位置；脚抬起后，只有当鞋底贴近地面、移动明显减慢时，才按鞋尖朝向留下脚印。低抬脚动作也可通过向前摆动识别；急停后继续采样最多 1.5 秒，等收回的脚落稳再补上最后一步。', image: '/assets/blood-footprint-side.gif', caption: '侧视慢放：正常抬脚、低幅前摆和急停收脚。' },
     { title: '为什么转过身会漏掉脚印？', text: '观察者转开视角后，第三人称（3P）骨骼可能每 8 帧才更新一次，整步动作刚好落在两次采样之间。为保留动画降频优化，角色在第一人称落脚时上报位置、朝向和左右脚，由服务端校验并转发。观察端全频时采样本地脚骨，降频时改用同步落点，切换时同一步只记一次。', image: '/assets/blood-footprint-fov.gif', caption: '俯视示意：蓝色扇形是观察者视野；脚印来源按骨骼实际更新频率切换。' },
   ], result: '双客户端测试中，观察者背对移动角色、骨骼每 8 帧更新一次时，两端都留下了 6 个脚印，左右脚顺序一致。' },
@@ -48,12 +48,14 @@ const toolVideos = [
     <p class="eyebrow">PROJECT / VIDEO DEMO</p>
     <h1>在研FPS手游<span class="accent">.</span></h1>
     <p class="detail-desc">项目演示 {groups.reduce((count, group) => count + group.sources.length, 0)} 段 · 工具开发 {toolVideos.length} 段</p>
-    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">项目演示</a><a href="#screenshots">挂绳物理模拟</a><a href="#decal-clip">血迹贴花穿墙优化</a><a href="#blood-footprints">血脚印生成与 3P 同步</a><a href="#buoy-navigation">浮标导航</a><a href="#tool-development">工具开发</a></nav>
-    <section id="game-demos" class="media-group" aria-labelledby="game-heading">
-    <h2 id="game-heading" class="group-heading">项目演示</h2>
-    {groups.map(group => (
-      <section id={group.id ?? (group.image ? 'screenshots' : undefined)} class="video-section" aria-label={group.title}>
-        <h3>{group.title}</h3>
+    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">玩法与导航</a><a href="#effects">物理与特效</a><a href="#tool-development">工具开发</a></nav>
+    <p class="video-note">选择分区，再展开想看的演示。</p>
+    {[{id:'game-demos', title:'玩法与导航'}, {id:'effects', title:'物理与特效'}].map(category => (
+    <section id={category.id} data-panel class="media-group" aria-label={category.title}>
+    <h2 class="group-heading">{category.title}</h2>
+    {groups.filter(group => (group.category ?? 'game-demos') === category.id).map(group => (
+      <details id={group.id ?? (group.image ? 'screenshots' : undefined)} class="video-section">
+        <summary>{group.title}{group.showDecalClip ? '与血迹贴花穿墙优化' : ''}</summary>
         {group.sources.map((src, index) => (
           <video controls playsinline preload="metadata" poster={group.poster} aria-label={'在研FPS手游 · ' + group.title + (group.sources.length > 1 ? ' · 视频 ' + (index + 1) : '')}>
             <source src={src} type="video/mp4" />
@@ -75,30 +77,56 @@ const toolVideos = [
           <p class="video-note">{diagram.caption}</p>
         </div>)}
         {group.result && <p class="detail-desc"><strong>验证结果：</strong>{group.result}</p>}
-      </section>
+      </details>
     ))}
-    </section>
-    <section id="tool-development" class="media-group" aria-labelledby="tools-heading">
+    </section>))}
+    <section id="tool-development" data-panel class="media-group" aria-labelledby="tools-heading">
       <p class="eyebrow">TOOLS / DEVELOPMENT</p>
       <h2 id="tools-heading" class="group-heading">工具开发</h2>
       {toolVideos.map(video => (
-        <section id={video.id} class="video-section" aria-label={video.title}>
-          <h3>{video.title}</h3>
+        <details id={video.id} class="video-section">
+          <summary>{video.title}</summary>
           {video.notes?.map(note => <p class="detail-desc">{note}</p>)}
           <video controls playsinline preload="metadata" aria-label={'在研FPS手游 · ' + video.title}>
             <source src={video.src} type="video/mp4" />
             你的浏览器不支持视频播放。<a href={video.src}>打开视频文件</a>
           </video>
-        </section>
+        </details>
       ))}
     </section>
-    <p class="video-note">点击播放，可拖动进度或全屏观看。</p>
   </section>
 </Layout>
+<script>
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  function showSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest('[data-panel]') ?? panels[0];
+    for (const item of panels) {
+      item.hidden = item !== panel;
+      if (item.hidden) item.querySelectorAll('video').forEach(video => video.pause());
+    }
+    document.querySelectorAll<HTMLAnchorElement>('.section-links a').forEach(link => {
+      if (link.hash === '#' + panel.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    const entry = target?.closest('details');
+    if (entry) entry.open = true;
+    if (target && panel.contains(target) && target !== panel) target.scrollIntoView({behavior:'instant'});
+  }
+  document.querySelectorAll('details.video-section').forEach(entry => entry.addEventListener('toggle', () => {
+    if (!entry.hasAttribute('open')) entry.querySelectorAll('video').forEach(video => video.pause());
+  }));
+  window.addEventListener('hashchange', showSection);
+  showSection();
+</script>
 <style>
   .demo-page h1 { overflow-wrap:anywhere; }
-  .video-section { margin-top:40px; }
-  .video-section h3 { font-size:18px; letter-spacing:0; font-weight:500; margin:0; }
+  .video-section {margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:0 16px;}
+  summary {padding:16px 0;cursor:pointer;font-weight:500;}
+  details[open] {padding-bottom:16px;}
+  .section-links a {padding:9px 14px;border:1px solid var(--line);border-radius:6px;}
+  .section-links a[aria-current] {border-color:var(--accent);background:var(--accent);color:#17200f;}
+  [data-panel] {scroll-margin-top:130px;}
   .media-group {margin-top:48px;padding-top:32px;border-top:1px solid var(--line);}
   .group-heading {font-size:28px;}
   .section-links {display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;color:var(--accent);}
