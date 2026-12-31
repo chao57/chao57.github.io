@@ -3,6 +3,15 @@ import Layout from '../../layouts/Layout.astro';
 const groups = [
   { title: '阔剑地雷激光穿过子弹孔实现', sources: ['/videos/project-demo-20260903.mp4'], poster: '/assets/fps-mobile-cover.png' },
   { title: '通用放置类道具skill实现效果', sources: ['/videos/placement-skill-20261024-190422.mp4', '/videos/placement-skill-20261024-185205.mp4'] },
+  {
+    title: '道具放置与场景破坏联动',
+    sources: ['/videos/placement-destruction-20261105-194810.mp4'],
+    notes: [
+      '放置预览时，道具会贴合花盆、小摆件下方的地面，不会悬在物件上方。取消放置，场景仍保持原样。',
+      '开启这项配置后，地面探测、底部支撑、空间占用和视线检查都会跳过指定的可破坏物。已部署的道具仍会阻挡放置。',
+      '道具触地的那一帧，动画通知触发服务端判定，压碎道具包围盒及底部接触范围内的可破坏物。若通知缺失，服务端会在生成道具前补做一次清理，避免模型穿插。',
+    ],
+  },
   { title: '挂绳物理模拟', sources: ['/videos/fps-demo-20261024-192518.mp4'], image: '/assets/fps-project-diagram.png' },
   { title: '抛物线溅血实现', sources: ['/videos/fps-demo-20260320-102947.mp4'] },
   { title: '自定义ui实现', sources: ['/videos/fps-custom-ui-20261026-201634.mp4'] },
@@ -30,6 +39,7 @@ const toolVideos = [
             你的浏览器不支持视频播放。<a href={src}>打开视频文件</a>
           </video>
         ))}
+        {group.notes?.map(note => <p class="detail-desc">{note}</p>)}
         {group.image && <>
           <a href={group.image} target="_blank" rel="noopener noreferrer" aria-label="查看挂绳物理模拟示意图原图">
             <img class="project-screenshot" src={group.image} alt="挂绳物理模拟的力与角度分解标注" loading="lazy" width="2209" height="1352" />
