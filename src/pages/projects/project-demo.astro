@@ -13,9 +13,10 @@ const groups = [
     ],
   },
   { title: '挂绳物理模拟', sources: ['/videos/fps-demo-20261024-192518.mp4'], image: '/assets/fps-project-diagram.png' },
-  { title: '抛物线溅血实现', sources: ['/videos/fps-demo-20260320-102947.mp4'] },
+  { title: '抛物线溅血实现', sources: ['/videos/fps-demo-20260320-102947.mp4'], showDecalClip: true },
   { title: '自定义ui实现', sources: ['/videos/fps-custom-ui-20261026-201634.mp4'] },
 ];
+import DecalClip from '../../components/DecalClip.astro';
 const toolVideos = [
   { title: '3p动画调试工具', src: '/videos/fps-tool-20260817-142427.mp4' },
   { title: '多手指触屏模拟工具', src: '/videos/fps-tool-20261030-102058.mp4' },
@@ -27,7 +28,7 @@ const toolVideos = [
     <p class="eyebrow">PROJECT / VIDEO DEMO</p>
     <h1>在研FPS手游<span class="accent">.</span></h1>
     <p class="detail-desc">项目演示 {groups.reduce((count, group) => count + group.sources.length, 0)} 段 · 工具开发 {toolVideos.length} 段</p>
-    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">项目演示</a><a href="#screenshots">挂绳物理模拟</a><a href="#tool-development">工具开发</a></nav>
+    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">项目演示</a><a href="#screenshots">挂绳物理模拟</a><a href="#decal-clip">血迹贴花穿墙优化</a><a href="#tool-development">工具开发</a></nav>
     <section id="game-demos" class="media-group" aria-labelledby="game-heading">
     <h2 id="game-heading" class="group-heading">项目演示</h2>
     {groups.map(group => (
@@ -46,6 +47,7 @@ const toolVideos = [
           </a>
           <p class="video-note">点击图片查看原图。</p>
         </>}
+        {group.showDecalClip && <DecalClip />}
       </section>
     ))}
     </section>
