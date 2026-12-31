@@ -20,6 +20,13 @@ import DecalClip from '../../components/DecalClip.astro';
 const toolVideos = [
   { title: '3p动画调试工具', src: '/videos/fps-tool-20260817-142427.mp4' },
   { title: '多手指触屏模拟工具', src: '/videos/fps-tool-20261030-102058.mp4' },
+  {
+    id: 'asset-reference-svn-report', title: '资源引用与 SVN 报告', src: '/videos/asset-reference-svn-report.mp4',
+    notes: [
+      '清理 Unreal 项目资源前，先看谁还在用它。选中资源或文件夹，报告就会列出范围外有哪些资产引用了它，也能按需查看引用者最近一次 SVN 提交的时间、作者和说明。',
+      '如果引用者也准备清理，可以直接在报告里把它纳入范围；如果还要用，就保留它依赖的资源。每次调整都会重新扫描，不会删除文件。报告只检查已保存资产的直接硬引用和软引用，运行时动态加载的路径仍需另行核对。',
+    ],
+  },
 ];
 ---
 <Layout title="在研FPS手游 — Eric Chen" description="在研FPS手游的项目演示、工具开发与项目截图。">
@@ -55,8 +62,9 @@ const toolVideos = [
       <p class="eyebrow">TOOLS / DEVELOPMENT</p>
       <h2 id="tools-heading" class="group-heading">工具开发</h2>
       {toolVideos.map(video => (
-        <section class="video-section" aria-label={video.title}>
+        <section id={video.id} class="video-section" aria-label={video.title}>
           <h3>{video.title}</h3>
+          {video.notes?.map(note => <p class="detail-desc">{note}</p>)}
           <video controls playsinline preload="metadata" aria-label={'在研FPS手游 · ' + video.title}>
             <source src={video.src} type="video/mp4" />
             你的浏览器不支持视频播放。<a href={video.src}>打开视频文件</a>
