@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#253637" fill="none"/></pattern></defs>
+<rect width="960" height="540" fill="#111c20"/><rect width="960" height="540" fill="url(#grid)"/>
+<g transform="translate(144 77)"><rect width="672" height="386" rx="18" fill="#17272a" stroke="#4c6565" stroke-width="2"/>
+<g fill="#adf39b"><circle cx="32" cy="30" r="6"/><circle cx="54" cy="30" r="6" opacity=".6"/><circle cx="76" cy="30" r="6" opacity=".3"/></g>
+<text x="637" y="37" text-anchor="end" font-family="monospace" font-size="19" fill="#b1c8c9">FPS / DEV TOOLS</text>
+<path d="M0 60H672M0 258H672" stroke="#496063"/>
+<path d="M135 160H222V110H300M222 160V210H300M390 110H445V160H523M390 210H445V160" fill="none" stroke="#9bb8bb" stroke-width="4"/>
+<g fill="#b5f68b"><rect x="60" y="133" width="95" height="54" rx="9"/><rect x="515" y="133" width="95" height="54" rx="9"/></g>
+<g fill="#78bad3"><rect x="290" y="83" width="100" height="54" rx="9"/><rect x="290" y="183" width="100" height="54" rx="9"/></g>
+<path d="M53 299H619M53 340H619" stroke="#42565c" stroke-width="9"/><path d="M53 299H353M53 340H218M377 340H551" stroke="#7bbfd4" stroke-width="9"/><path d="M270 275V365" stroke="#c8ff91" stroke-width="3"/><path d="M259 275H281L270 288Z" fill="#c8ff91"/></g></svg>

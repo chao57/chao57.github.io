@@ -1,0 +1,5 @@
+[
+  {"section":"gameplay","id":"game-demos","name":"玩法与交互","desc":"从道具放置与场景破坏，到引导玩家穿过楼层的浮标导航。","category":"game","tags":["Gameplay","UI"],"cover":"/assets/fps-mobile-cover.png"},
+  {"section":"effects","id":"effects","name":"物理与特效","desc":"挂绳怎样摆动、血迹如何贴合墙面，以及如何让不同玩家看到一致的脚印。","category":"game","tags":["Physics","VFX"],"cover":"/assets/fps-project-diagram.png"},
+  {"section":"tools","id":"tool-development","name":"工具开发","desc":"演示第三人称动画调试、多指触屏模拟，以及资源引用与 SVN 报告。","category":"tool","tags":["Debugging","Pipeline"],"cover":"/assets/fps-tools.svg"}
+]
