@@ -48,9 +48,9 @@ const toolVideos = [
     <p class="eyebrow">PROJECT / VIDEO DEMO</p>
     <h1>在研FPS手游<span class="accent">.</span></h1>
     <p class="detail-desc">项目演示 {groups.reduce((count, group) => count + group.sources.length, 0)} 段 · 工具开发 {toolVideos.length} 段</p>
-    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">玩法与导航</a><a href="#effects">物理与特效</a><a href="#tool-development">工具开发</a></nav>
+    <nav class="section-links" aria-label="项目内容导航"><a href="#game-demos">玩法与交互</a><a href="#effects">物理与特效</a><a href="#tool-development">工具开发</a></nav>
     <p class="video-note">选择分区，再展开想看的演示。</p>
-    {[{id:'game-demos', title:'玩法与导航'}, {id:'effects', title:'物理与特效'}].map(category => (
+    {[{id:'game-demos', title:'玩法与交互'}, {id:'effects', title:'物理与特效'}].map(category => (
     <section id={category.id} data-panel class="media-group" aria-label={category.title}>
     <h2 class="group-heading">{category.title}</h2>
     {groups.filter(group => (group.category ?? 'game-demos') === category.id).map(group => (
